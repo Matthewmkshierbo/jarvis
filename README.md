@@ -1,33 +1,35 @@
-# JARVIS M — JARVIS MOSHIER
+# JARVIS AI Desktop
 
-A browser-based voice assistant prototype for Moshier Industries, created by Matthew Moshier.
+Electron desktop assistant for Windows 10/11. Futuristic blue HUD interface, chat, optional voice input/output, local system telemetry, allow-listed app launching, and encrypted local API-key storage.
 
-## Features
-- Futuristic JARVIS-inspired dashboard
-- Browser speech recognition (Chrome/Edge support varies by device)
-- Spoken responses using the browser's speech synthesis
-- Command handling for greetings, time, date, help, and web searches
-- Text input fallback when microphone speech recognition is unavailable
-- Responsive layout for desktop and mobile
+## Requirements
+- Windows 10/11 x64
+- Node.js 22 or newer
+- Your own OpenAI API key for AI chat (configured locally in Settings)
 
-## Run it
-1. Open the repository on GitHub.
-2. Open `index.html`.
-3. Choose **Download raw file** or download the repository ZIP.
-4. Open `index.html` in a modern browser. For microphone access, use localhost or HTTPS (GitHub Pages works after deployment).
-5. Press **ACTIVATE VOICE** and allow microphone access.
+## Run from source
+```bash
+npm install
+npm start
+```
 
-## Publish with GitHub Pages
-1. In the repository, open **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch `main` and folder `/ (root)`, then save.
-4. Wait for GitHub Pages to publish the site.
+## Build the Windows installer
+```bash
+npm install
+npm run dist
+```
+The installer is generated in `dist/` as a Windows NSIS setup executable.
 
-## Current limitations
-This first version is a local browser assistant, not a full conversational AI model. It does not have access to private files, control your computer, or run background tasks. Speech recognition depends on browser support and microphone permission. Never put API keys or passwords in front-end code. A future AI integration should use a secure server-side endpoint.
+## GitHub Actions build
+Open **Actions → Build Windows installer → Run workflow**. Download the `JARVIS-AI-Windows-Installer` artifact after the job completes. Pushing a tag such as `v1.0.0` also builds and publishes a GitHub Release.
 
-## Project identity
-**Name:** JARVIS M — JARVIS MOSHIER  
-**Creator:** Matthew Moshier  
-**Organization:** Moshier Industries  
-**Tagline:** Your command. My intelligence.
+## Security and privacy
+- API keys are stored using Electron `safeStorage` and operating-system credential facilities; they are not included in source or installer.
+- The renderer has no Node integration and uses a restricted preload bridge.
+- Application launching is limited to Notepad, Calculator, Paint, and File Explorer.
+- Web search opens a search page only when explicitly invoked by the user.
+- Microphone recognition begins only after the user presses Voice Input. Wake phrase detection is not an always-on listener.
+- Conversation history stays in memory for the current app session and is not uploaded automatically.
+
+## Notes
+Speech recognition availability depends on Electron/Windows speech services and microphone permissions. No private API key is supplied. Windows code signing is not configured, so SmartScreen may show an unsigned-app warning.
