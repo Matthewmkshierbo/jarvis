@@ -1,0 +1,18 @@
+{
+  "name": "jarvis-ai-desktop",
+  "version": "1.0.0",
+  "description": "JARVIS AI desktop assistant",
+  "main": "main.js",
+  "author": "Moshier Industries",
+  "license": "MIT",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win nsis", "pack": "electron-builder --dir" },
+  "devDependencies": { "electron": "^35.0.0", "electron-builder": "^26.0.12" },
+  "build": {
+    "appId": "com.moshierindustries.jarvisai",
+    "productName": "JARVIS AI",
+    "directories": { "output": "dist", "buildResources": "assets" },
+    "files": ["main.js", "preload.js", "renderer/**/*", "assets/**/*", "package.json"],
+    "win": { "target": [{"target":"nsis","arch":["x64"]}], "icon": "assets/icon.ico" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "JARVIS AI", "deleteAppDataOnUninstall": false }
+  }
+}
