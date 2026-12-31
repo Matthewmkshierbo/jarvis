@@ -5,8 +5,8 @@
   "main": "main.js",
   "author": "Moshier Industries",
   "license": "MIT",
-  "scripts": { "start": "electron .", "dist": "electron-builder --win nsis", "pack": "electron-builder --dir" },
-  "devDependencies": { "electron": "^35.0.0", "electron-builder": "^26.0.12" },
+  "scripts": { "start": "electron .", "make-icon": "node scripts/make-icon.js", "dist": "npm run make-icon && electron-builder --win nsis", "pack": "npm run make-icon && electron-builder --dir" },
+  "devDependencies": { "electron": "^35.0.0", "electron-builder": "^26.0.12", "sharp": "^0.34.1", "png-to-ico": "^2.1.8" },
   "build": {
     "appId": "com.moshierindustries.jarvisai",
     "productName": "JARVIS AI",
